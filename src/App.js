@@ -10,14 +10,15 @@ import Home from './pages/Home';
 import Shop from './pages/Shop'
 import Footer from './components/Footer/Footer';
 import Cart from './pages/Cart';
-
+import { Navigate } from 'react-router-dom';
 function App() {
   return (
     <Suspense fallback={<Loader/>}>
-        <BrowserRouter>
+        <BrowserRouter basename='/React-shopping-online'>
           <NavBar/>
            <Routes>
             <Route path='/' element={<Home/>}/>
+            <Route path='*' element = {<Navigate to={"/"}/>}/>
             <Route path='/shop' element={<Shop />} />
             <Route path='/cart' element={<Cart/>}/>
           </Routes> 
